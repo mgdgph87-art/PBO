@@ -60,7 +60,7 @@ class Melati extends Bunga {
     }
 }
 
-public class Main {
+public class tes1 {
     public static void main(String[] args) {
         Bunga[] daftarBunga = {
             new Mawar(),
