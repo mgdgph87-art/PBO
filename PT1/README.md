@@ -1,156 +1,81 @@
-# README -- Program Menghitung Luas Persegi Panjang
+# Praktikum Pemrograman Dasar Java: Perhitungan Luas Persegi Panjang
 
-## 1. Tema / Penjelasan Singkat
+## 1. Tema & Penjelasan Singkat
 
-Program ini membahas penggunaan dasar bahasa pemrograman Java untuk
-menghitung luas persegi panjang. Program meminta pengguna memasukkan
-nilai panjang dan lebar, kemudian mengalikan kedua nilai tersebut untuk
-mendapatkan luas.
-
-Rumus yang digunakan:
-
-**Luas = panjang × lebar**
+Repositori/folder ini berisi program sederhana dalam bahasa pemrograman **Java** yang berfokus pada **implementasi operasi aritmatika dasar serta interaksi Input dan Output (I/O)** melalui terminal/konsol. Program ini dirancang untuk menghitung luas bangun datar persegi panjang berdasarkan nilai panjang dan lebar yang dimasukkan secara dinamis oleh pengguna.
 
 ## 2. Tujuan Pembelajaran
 
-Setelah mempelajari program ini, diharapkan dapat:
+Setelah mempelajari dan mempraktikkan kode pada pertemuan ini, pembelajar diharapkan mampu:
 
--   Memahami penggunaan `Scanner` untuk membaca input dari pengguna.
--   Mengenal deklarasi dan penggunaan variabel bertipe `double`.
--   Menggunakan operator perkalian dalam perhitungan.
--   Menampilkan hasil perhitungan menggunakan `System.out.println()`.
--   Memahami cara menutup objek `Scanner` setelah digunakan.
+1. Memahami kerangka dasar penulisan program Java (`class` dan method `main`).
+2. Menggunakan pustaka `Scanner` untuk membaca input angka desimal (`double`) dari pengguna.
+3. Mendeklarasikan variabel dan menerapkan operator aritmatika perkalian (`*`).
+4. Menampilkan teks beserta hasil perhitungan ke layar konsol dengan rapi.
+5. Menerapkan praktik pemrograman yang baik dengan menutup aliran input (`Scanner`).
 
 ## 3. Ringkasan Materi
 
-Program diawali dengan mengimpor `java.util.Scanner` agar dapat menerima
-input melalui keyboard. Di dalam metode `main`, dibuat objek `Scanner`
-bernama `input`.
-
-Selanjutnya, program mendeklarasikan variabel `panjang` dan `lebar`
-dengan tipe data `double`. Pengguna diminta memasukkan kedua nilai
-tersebut. Nilai yang dimasukkan dibaca menggunakan `nextDouble()`.
-
-Setelah input diterima, program menghitung luas dengan mengalikan
-`panjang` dan `lebar`, lalu menyimpan hasilnya ke variabel `luas`. Hasil
-perhitungan ditampilkan ke layar dan objek `Scanner` ditutup.
+Materi pada pertemuan ini membahas alur dasar pemrograman komputer yang dikenal dengan siklus **Input - Process - Output (IPO)**:
+* **Input:** Program menerima dua masukan angka dari pengguna melalui *keyboard*.
+* **Process:** Program mengalikan kedua angka tersebut menggunakan rumus luas persegi panjang ($\text{Luas} = \text{panjang} \times \text{lebar}$).
+* **Output:** Program menampilkan hasil akhir perhitungan ke layar konsol.
 
 ## 4. Komponen Utama yang Diterapkan
 
-### a. Membaca Input
+### A. Membaca Input
+Menggunakan kelas `Scanner` dari paket `java.util` untuk menangkap masukan dari pengguna:
+* `import java.util.Scanner;` mengimpor pustaka `Scanner` ke dalam program.
+* `Scanner input = new Scanner(System.in);` membuat objek `input` untuk membaca masukan dari sistem (*keyboard*).
+* `input.nextDouble()` membaca nilai bertipe bilangan desimal yang diketikkan pengguna dan menyimpannya ke dalam variabel `panjang` dan `lebar`.
 
-``` java
-Scanner input = new Scanner(System.in);
+### B. Variabel dan Operator
+* **Variabel:** Menggunakan tipe data primitif `double` untuk variabel `panjang`, `lebar`, dan `luas` agar program mampu menampung dan menghitung angka pecahan/desimal dengan akurat.
+* **Operator:** Menggunakan operator penugasan (`=`) untuk menyimpan nilai ke variabel, serta operator aritmatika perkalian (`*`) pada baris `double luas = panjang * lebar;`.
 
-System.out.print("Masukkan panjang : ");
-panjang = input.nextDouble();
+### C. Menampilkan Output
+Menggunakan perintah standar output Java untuk berkomunikasi dengan pengguna:
+* `System.out.print(...)`: Menampilkan teks perintah masukan (`"Masukkan panjang : "` dan `"Masukkan lebar = "`) tanpa berpindah ke baris baru, sehingga kursor input berada tepat di sebelah teks.
+* `System.out.println(...)`: Menampilkan teks hasil akhir (`"Hasil luas : "`) yang digabungkan dengan nilai variabel `luas` menggunakan operator penggabungan *string* (`+`), lalu berpindah ke baris baru.
 
-System.out.print("Masukkan lebar = ");
-lebar = input.nextDouble();
-```
-
-`Scanner` digunakan untuk membaca masukan dari keyboard. Metode
-`nextDouble()` mengambil input berupa angka desimal atau bilangan yang
-dapat direpresentasikan sebagai `double`.
-
-### b. Variabel dan Operator
-
-``` java
-double panjang;
-double lebar;
-
-double luas = panjang * lebar;
-```
-
--   `panjang` dan `lebar` menyimpan ukuran persegi panjang.
--   `luas` menyimpan hasil perhitungan.
--   Tipe data `double` digunakan agar program dapat menerima nilai yang
-    memiliki angka di belakang koma.
--   Operator `*` digunakan untuk mengalikan panjang dengan lebar.
-
-### c. Menampilkan Output
-
-``` java
-System.out.println("Hasil luas : " + luas);
-```
-
-`System.out.println()` menampilkan teks dan nilai luas ke layar.
-Operator `+` pada bagian ini digunakan untuk menggabungkan teks dengan
-nilai variabel `luas`.
-
-### d. Menutup Scanner
-
-``` java
-input.close();
-```
-
-Perintah `close()` digunakan untuk menutup objek `Scanner` setelah
-proses input selesai.
+### D. Menutup Scanner
+* `input.close();` dipanggil pada baris terakhir program untuk menutup objek `Scanner` dan membebaskan sumber daya (*resource*) memori yang digunakan selama proses pembacaan input berlangsung.
 
 ## 5. Konsep Kunci & Catatan
 
--   **Input:** Data panjang dan lebar dimasukkan oleh pengguna.
--   **Variabel:** `panjang`, `lebar`, dan `luas` digunakan untuk
-    menyimpan data.
--   **Tipe data:** `double` memungkinkan penyimpanan bilangan desimal.
--   **Operator aritmatika:** `*` melakukan operasi perkalian.
--   **Output:** `System.out.println()` menampilkan hasil perhitungan.
--   **Scanner:** `Scanner` membaca input dari `System.in` dan ditutup
-    menggunakan `close()` setelah selesai.
--   **Catatan:** Walaupun nama file/class adalah `luas_persegi`, kode
-    meminta input panjang dan lebar serta menghitung `panjang * lebar`.
-    Jadi, perhitungan yang dilakukan adalah luas **persegi panjang**,
-    bukan persegi.
+* **Penamaan Class & File:** Dalam Java, nama `public class` harus sama persis dengan nama filenya. Karena kelas dideklarasikan sebagai `public class luas_persegi`, maka file wajib disimpan dengan nama `luas_persegi.java`.
+* **Konvensi Penamaan (Catatan Tambahan):** Meskipun penggunaan *snake_case* (`luas_persegi`) valid dan dapat dijalankan, standar konvensi penamaan kelas di Java umumnya menggunakan *PascalCase* (contoh: `LuasPersegi`).
+* **Fleksibilitas Tipe Data `double`:** Penggunaan `double` memungkinkan pengguna memasukkan bilangan bulat (misal: `10`) maupun bilangan desimal (misal: `10.5`) tanpa menyebabkan *error*.
 
 ## 6. File di Pertemuan Ini
 
-  -----------------------------------------------------------------------
-  Nama File                           Keterangan
-  ----------------------------------- -----------------------------------
-  `luas_persegi.java`                 Program Java untuk menerima input
-                                      panjang dan lebar, menghitung luas
-                                      persegi panjang, dan menampilkan
-                                      hasilnya.
+Berikut adalah rincian file kode sumber (*source code*) yang digunakan pada pertemuan ini:
 
-  -----------------------------------------------------------------------
+| Nama File | Deskripsi Program | Tipe Data Input | Rumus yang Diterapkan |
+| :--- | :--- | :--- | :--- |
+| `luas_persegi.java` | Menghitung luas persegi panjang berdasarkan input panjang dan lebar dari pengguna. | `double` | $\text{luas} = \text{panjang} \times \text{lebar}$ |
 
 ## 7. Cara Menjalankan
 
-Pastikan Java Development Kit (JDK) sudah terpasang. Buka terminal atau
-Command Prompt pada folder tempat file berada, kemudian ikuti langkah
-berikut:
+Pastikan **JDK (Java Development Kit)** sudah terinstal di perangkat Anda. Jalankan perintah berikut melalui Terminal atau Command Prompt (CMD):
 
-1.  Kompilasi program:
+1. **Buka terminal** dan arahkan ke folder tempat file `luas_persegi.java` berada:
+   ```bash
+   cd path/ke/folder/project
+   ```
 
-    ``` bash
-    javac luas_persegi.java
-    ```
+2. **Kompilasi (Compile)** file kode sumber menjadi *bytecode* (`.class`):
+   ```bash
+   javac luas_persegi.java
+   ```
 
-2.  Jalankan program:
+3. **Jalankan (Run)** program yang telah dikompilasi:
+   ```bash
+   java luas_persegi
+   ```
 
-    ``` bash
-    java luas_persegi
-    ```
-
-3.  Masukkan nilai panjang saat diminta.
-
-4.  Masukkan nilai lebar saat diminta.
-
-5.  Program akan menampilkan hasil luas.
-
-**Contoh penggunaan:**
-
-``` text
-Masukkan panjang : 10
-Masukkan lebar = 5
-Hasil luas : 50.0
-```
+4. Masukkan nilai **panjang** dan **lebar** saat diminta oleh program, lalu tekan **Enter** untuk melihat hasilnya.
 
 ## 8. Kesimpulan
 
-Program `luas_persegi.java` menerapkan konsep dasar pemrograman Java,
-yaitu membaca input menggunakan `Scanner`, menyimpan data dalam variabel
-bertipe `double`, melakukan operasi perkalian, menampilkan output, dan
-menutup `Scanner`. Melalui program sederhana ini, konsep input, proses,
-dan output dapat dipahami melalui contoh perhitungan luas persegi
-panjang.
+Program `luas_persegi.java` memberikan gambaran praktis mengenai cara membangun aplikasi konsol interaktif sederhana di Java. Dengan memanfaatkan `Scanner`, variabel bertipe `double`, dan operator aritmatika dasar, program dapat memproses data dinamis dari pengguna secara efektif serta menutup sumber daya dengan aman setelah selesai digunakan.
